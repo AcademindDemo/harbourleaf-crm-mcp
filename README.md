@@ -4,15 +4,14 @@ This is a demo for Academind's Claude Certified Developer course; the concepts a
 
 Harbourleaf's sales team wants its CRM in Claude Code and Claude, its support bot needs it, and follow-up emails should be written the Harbourleaf way. All data here (Harbourleaf, its team, customers and deals) is made up.
 
-This first version is the starting point: one app (`app.py`) with `find_contact` as a plain Messages API tool, backed by a small in-memory CRM (`crm.py`).
+`server.py` is one MCP server, `harbourleaf-crm`, built with the official [MCP Python SDK](https://py.sdk.modelcontextprotocol.io/). It offers four tools (`find_contact`, `get_deal`, `update_deal`, `delete_note`), one resource (the pipeline report, `crm://pipeline-report`) and one prompt (`draft_follow_up`). `crm.py` is a small in-memory CRM standing in for Harbourleaf's real one.
 
 ## Run it
 
-You need [uv](https://docs.astral.sh/uv/) and your own Anthropic API key.
+You need [uv](https://docs.astral.sh/uv/). The server speaks stdio:
 
 ```sh
-export ANTHROPIC_API_KEY=...    # your own key
-uv run app.py "What's Nora's email address?"
+uv run server.py
 ```
 
 Set `HARBOURLEAF_CRM_OFFLINE=1` to make the CRM unreachable.
