@@ -20,6 +20,16 @@ NOTES = {
     "n-310": {"id": "n-310", "deal": "HL-2051", "text": "Mara asked for a two-year price lock."},
 }
 
+USERS = {
+    "priya": {"name": "Priya"},
+    "marco": {"name": "Marco"},
+}
+
+API_KEYS = {
+    "hl_demo_priya_4c7d2e": "priya",
+    "hl_demo_marco_91ab0f": "marco",
+}
+
 PIPELINE_STAGES = ("Lead", "Proposal", "Negotiation")
 PUBLIC_FIELDS = ("id", "name", "email", "company", "stage")
 
@@ -33,10 +43,10 @@ def connect():
         raise CrmUnreachable()
 
 
-def search_contacts(query, limit=None):
+def search_contacts(query, owner, limit=None):
     connect()
     needle = query.lower()
-    hits = [c for c in CONTACTS if needle in c["name"].lower() or needle in c["email"].lower()]
+    hits = [c for c in CONTACTS if c["owner"] == owner and (needle in c["name"].lower() or needle in c["email"].lower())]
     return [{field: c[field] for field in PUBLIC_FIELDS} for c in hits[:limit]]
 
 
@@ -64,6 +74,6 @@ def remove_note(note_id):
     del NOTES[note_id]
 
 
-def pipeline_report():
+def pipeline_report(owner):
     connect()
-    return {stage: [deal_id for deal_id, deal in DEALS.items() if deal["stage"] == stage] for stage in PIPELINE_STAGES}
+    return {stage: [deal_id for deal_id, deal in DEALS.items() if deal["owner"] == owner and deal["stage"] == stage] for stage in PIPELINE_STAGES}

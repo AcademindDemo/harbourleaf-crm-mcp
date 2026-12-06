@@ -3,7 +3,13 @@
     "harbourleaf-crm": {
       "type": "stdio",
       "command": "uv",
-      "args": ["run", "server.py"]
+      "args": [
+        "run",
+        "server.py"
+      ],
+      "env": {
+        "HARBOURLEAF_API_KEY": "${HARBOURLEAF_API_KEY}"
+      }
     }
   }
 }
