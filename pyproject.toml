@@ -1,0 +1,9 @@
+[project]
+name = "harbourleaf-crm-mcp"
+version = "1.0.0"
+description = "Harbourleaf's CRM as an MCP server, a demo for Academind's Claude Certified Developer course"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.17.0",
+    "mcp>=2.3.0",
+]
