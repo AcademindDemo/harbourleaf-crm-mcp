@@ -36,3 +36,14 @@ Every token needs `contacts:read`. Moving a deal (`update_deal`) or deleting a n
 export HARBOURLEAF_API_KEY=hl_demo_priya_4c7d2e
 claude -p "What's Nora Lindqvist's email address?" --strict-mcp-config --mcp-config .mcp.json --allowedTools mcp__harbourleaf-crm
 ```
+
+## Use it from your own backend
+
+`backend.py` is Harbourleaf's support bot. It has no MCP client: it names the server in its Messages API request (the MCP connector, a beta) and lets Anthropic's API call the tools. The connector needs the server on a public HTTPS URL, and only the two reads, `find_contact` and `get_deal`, are enabled, so the bot can't change a deal. Your backend gets the access token itself:
+
+```sh
+export ANTHROPIC_API_KEY=your-key
+export HARBOURLEAF_MCP_URL=https://your-deployed-server/mcp
+export HARBOURLEAF_MCP_TOKEN=an-access-token-for-it
+uv run backend.py "What's the next step on deal HL-2047?"
+```
