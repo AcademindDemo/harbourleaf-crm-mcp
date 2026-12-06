@@ -15,3 +15,11 @@ uv run server.py
 ```
 
 Set `HARBOURLEAF_CRM_OFFLINE=1` to make the CRM unreachable.
+
+## Use it from Claude Code
+
+`.mcp.json` registers the server for Claude Code, which starts it as a subprocess over stdio:
+
+```sh
+claude -p "What's Nora Lindqvist's email address?" --strict-mcp-config --mcp-config .mcp.json --allowedTools mcp__harbourleaf-crm
+```
