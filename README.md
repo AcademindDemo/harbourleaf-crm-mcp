@@ -47,3 +47,14 @@ export HARBOURLEAF_MCP_URL=https://your-deployed-server/mcp
 export HARBOURLEAF_MCP_TOKEN=an-access-token-for-it
 uv run backend.py "What's the next step on deal HL-2047?"
 ```
+
+## The follow-up skill
+
+`.claude/skills/harbourleaf-follow-up/` packs the sales team's follow-up rules as a skill: `SKILL.md` with its name, description and steps, `examples.md` with a follow-up we liked, and `scripts/check_draft.py`, which counts the words and looks for one next step. Claude Code loads it from this folder when you ask for a follow-up:
+
+```sh
+claude -p "Write a follow-up for HL-2047" --strict-mcp-config --mcp-config .mcp.json \
+  --allowedTools mcp__harbourleaf-crm Skill "Bash(python3 .claude/skills/harbourleaf-follow-up/scripts/check_draft.py *)"
+```
+
+Add `disable-model-invocation: true` to its frontmatter and it only runs when you type it, as in `/harbourleaf-follow-up HL-2047`.
